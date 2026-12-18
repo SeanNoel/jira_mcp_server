@@ -4,6 +4,7 @@ import { definition as issueDef, handler as issueHandler } from "./issue.js";
 import { definition as createDef, handler as createHandler } from "./create.js";
 import { definition as commentDef, handler as commentHandler } from "./comment.js";
 import { definition as statusDef, handler as statusHandler } from "./status.js";
+import { definition as updateDef, handler as updateHandler } from "./update.js";
 import { definition as projectsDef, handler as projectsHandler } from "./projects.js";
 import {
   getCurrentUserDefinition,
@@ -58,6 +59,7 @@ const TOOLS: Map<string, ToolEntry> = new Map([
   [createDef.name, { definition: createDef, handler: createHandler }],
   [commentDef.name, { definition: commentDef, handler: commentHandler }],
   [statusDef.name, { definition: statusDef, handler: statusHandler }],
+  [updateDef.name, { definition: updateDef, handler: updateHandler }],
   [projectsDef.name, { definition: projectsDef, handler: projectsHandler }],
   [getCurrentUserDefinition.name, { definition: getCurrentUserDefinition, handler: getCurrentUserHandler }],
   [getServerVersionDefinition.name, { definition: getServerVersionDefinition, handler: getServerVersionHandler }],

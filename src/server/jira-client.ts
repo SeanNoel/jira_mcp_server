@@ -140,13 +140,32 @@ export class JiraClient {
     fields?: string[]
   ): Promise<JiraSearchResult> {
     try {
-      const params: Record<string, unknown> = { jql, maxResults };
-      if (fields) params.fields = fields.join(",");
-      const res: AxiosResponse<JiraSearchResult> = await this.http.get(
-        "/search",
-        { params }
-      );
-      return res.data;
+      const isCloud = this.jiraUrl.includes(".atlassian.net");
+      const defaultFields = ["summary", "status", "assignee", "reporter", "issuetype", "priority", "created", "updated"];
+
+      if (isCloud) {
+        // Use v3 API for Jira Cloud (v2 search is deprecated)
+        const body: Record<string, unknown> = {
+          jql,
+          maxResults,
+          fields: fields || defaultFields
+        };
+        const res: AxiosResponse<JiraSearchResult> = await this.http.post(
+          `${this.jiraUrl}/rest/api/3/search/jql`,
+          body,
+          { baseURL: "" }
+        );
+        return res.data;
+      } else {
+        // Use v2 API for Jira Server/Data Center
+        const params: Record<string, unknown> = { jql, maxResults };
+        if (fields) params.fields = fields.join(",");
+        const res: AxiosResponse<JiraSearchResult> = await this.http.get(
+          "/search",
+          { params }
+        );
+        return res.data;
+      }
     } catch (err) {
       throw new JiraApiError(
         axios.isAxiosError(err) ? (err.response?.status ?? 0) : 0,
